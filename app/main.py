@@ -5,6 +5,11 @@ from app.outils.texte import compter_voyelles, est_palindrome, inverser
 app = FastAPI(title="Mini API")
 
 
+@app.get("/sante")
+def route_sante() -> dict[str, str]:
+    return {"statut": "ok"}
+
+
 @app.get(
     "/texte/est_palindrome",
     responses={400: {"description": "Texte absent ou sans caractère alphanumérique."}},
