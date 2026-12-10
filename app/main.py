@@ -1,6 +1,6 @@
 from fastapi import FastAPI, HTTPException
 
-from app.outils.texte import est_palindrome
+from app.outils.texte import compter_voyelles, est_palindrome
 
 app = FastAPI(title="Mini API")
 
@@ -12,5 +12,16 @@ app = FastAPI(title="Mini API")
 def route_est_palindrome(texte: str | None = None) -> dict[str, bool]:
     try:
         return {"palindrome": est_palindrome(texte or "")}
+    except ValueError as erreur:
+        raise HTTPException(status_code=400, detail=str(erreur)) from erreur
+
+
+@app.get(
+    "/texte/compter_voyelles",
+    responses={400: {"description": "Texte absent, vide ou composé uniquement d’espaces."}},
+)
+def route_compter_voyelles(texte: str | None = None) -> dict[str, int]:
+    try:
+        return {"voyelles": compter_voyelles(texte or "")}
     except ValueError as erreur:
         raise HTTPException(status_code=400, detail=str(erreur)) from erreur
