@@ -18,3 +18,12 @@ def est_palindrome(texte: str) -> bool:
     if not caracteres:
         raise ValueError("Le paramètre texte doit contenir un caractère alphanumérique.")
     return caracteres == caracteres[::-1]
+
+
+def compter_voyelles(texte: str) -> int:
+    """Compte les voyelles sans tenir compte de la casse ni des accents."""
+    if not texte.strip():
+        raise ValueError("Le paramètre texte ne doit pas être vide.")
+
+    texte_decompose = normalize("NFD", texte.lower())
+    return sum(caractere in "aeiouy" for caractere in texte_decompose)
