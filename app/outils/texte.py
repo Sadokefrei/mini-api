@@ -27,3 +27,17 @@ def compter_voyelles(texte: str) -> int:
 
     texte_decompose = normalize("NFD", texte.lower())
     return sum(caractere in "aeiouy" for caractere in texte_decompose)
+
+
+def inverser(texte: str) -> str:
+    """Inverse le texte en gardant les accents combinés avec leur caractère."""
+    if not texte.strip():
+        raise ValueError("Le paramètre texte ne doit pas être vide.")
+
+    caracteres = []
+    for caractere in texte:
+        if caracteres and category(caractere).startswith("M"):
+            caracteres[-1] += caractere
+        else:
+            caracteres.append(caractere)
+    return "".join(reversed(caracteres))
