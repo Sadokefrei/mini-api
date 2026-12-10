@@ -1,5 +1,6 @@
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI
 
+from app.erreurs import erreur_requete_invalide
 from app.outils.texte import compter_voyelles, est_palindrome, inverser
 
 app = FastAPI(title="Mini API")
@@ -18,7 +19,7 @@ def route_est_palindrome(texte: str | None = None) -> dict[str, bool]:
     try:
         return {"palindrome": est_palindrome(texte or "")}
     except ValueError as erreur:
-        raise HTTPException(status_code=400, detail=str(erreur)) from erreur
+        raise erreur_requete_invalide(str(erreur)) from erreur
 
 
 @app.get(
@@ -29,7 +30,7 @@ def route_compter_voyelles(texte: str | None = None) -> dict[str, int]:
     try:
         return {"voyelles": compter_voyelles(texte or "")}
     except ValueError as erreur:
-        raise HTTPException(status_code=400, detail=str(erreur)) from erreur
+        raise erreur_requete_invalide(str(erreur)) from erreur
 
 
 @app.get(
@@ -40,4 +41,4 @@ def route_inverser(texte: str | None = None) -> dict[str, str]:
     try:
         return {"texte_inverse": inverser(texte or "")}
     except ValueError as erreur:
-        raise HTTPException(status_code=400, detail=str(erreur)) from erreur
+        raise erreur_requete_invalide(str(erreur)) from erreur
